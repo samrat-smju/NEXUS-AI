@@ -137,7 +137,7 @@ export default function App() {
         <div className="settings-card voice-settings"><div className="settings-card-head"><div className="provider-logo codex"><Mic size={18}/></div><div><h3>Voice assistant</h3><p>Speech input and spoken replies are handled locally by the desktop renderer.</p></div></div><p className="hint">Choose English (US), Bangla (Bangladesh), or English (India) in the workspace composer. Speech recognition availability depends on the Electron/Windows speech service and internet connection. Auto-send is off by default so you can review transcripts before sending them.</p></div>
         <div className="security-note"><ShieldCheck size={18}/><div><b>Private by design</b><p>NEXUS AI never asks for provider passwords or reads browser profiles. API keys use OS-protected encryption; CLI credentials remain under provider control. Voice transcripts are sent only when you choose Send or enable Auto-send.</p></div></div>
       </section>}
-      <footer><Activity size={13}/> NEXUS AI v0.4.0 <span>•</span> Voice input enabled <span>•</span> Local credentials encrypted</footer>
+      <footer><Activity size={13}/> NEXUS AI <span>•</span> Voice assistant preview <span>•</span> Local credentials encrypted</footer>
     </main>
   </div>;
 }
