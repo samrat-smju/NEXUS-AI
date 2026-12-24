@@ -188,7 +188,7 @@ async function handleLocalVoiceCommand(rawCommand: unknown): Promise<{ handled: 
   if (typeof rawCommand !== 'string' || !rawCommand.trim() || rawCommand.length > 1200) {
     throw new Error('Enter a voice command between 1 and 1,200 characters.');
   }
-  const command = rawCommand.trim().toLowerCase().replace(/[.!?]+$/g, '').replace(/\s+/g, ' ').replace(/\bplease\b/g, '').trim();
+  const command = rawCommand.trim().toLowerCase().replace(/[.!?]+$/g, '').replace(/^(hey\s+)?nexus[,\s:]+/, '').replace(/\s+/g, ' ').replace(/\bplease\b/g, '').trim();
   const apps: Record<string, { executable: string; label: string }> = {
     'notepad': { executable: 'notepad.exe', label: 'Notepad' },
     'calculator': { executable: 'calc.exe', label: 'Calculator' },
