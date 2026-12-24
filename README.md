@@ -84,4 +84,6 @@ Open a pull request targeting main. Do not force-push to the main branch. Never 
 
 ## Current limitations
 
+The Windows packager currently uses Electron Builder 27.0.0-alpha.18 to obtain patched archive/build dependencies. This is a prerelease toolchain and is covered by the Windows installer CI job.
+
 This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5.6 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.

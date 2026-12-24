@@ -28,6 +28,8 @@ NEXUS AI is a local-first Electron desktop workspace for AI-assisted software de
 10. Use cross-spawn with argument arrays; never shell-interpolate user prompts.
 11. Bound subprocess output and execution time.
 12. Require a native-picker-selected workspace and revalidate it before agent execution.
+13. Keep build dependencies patched. `npm run verify` includes npm audit at high severity threshold; do not bypass audit errors with `--force`.
+14. Document and review prerelease build-toolchain choices before replacing them.
 13. Keep Codex in read-only sandbox mode until there is an explicit approval UI.
 14. Keep Antigravity sandbox enabled and document platform support limitations.
 15. Reject traversal, symlink escapes, .env files, .git, dependency, and generated paths in MCP.

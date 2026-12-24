@@ -10,7 +10,8 @@
 - [x] Electron sender, navigation, popup, and CSP protections
 - [x] Read-only MCP workspace tools with traversal/symlink guards
 - [x] Claude Code instructions and /verify command
-- [x] Linux CI checks and Windows installer build workflow
+- [x] Linux CI checks, security tests, dependency audit gate, and Windows installer build workflow
+- [ ] Replace Electron Builder 27 prerelease with a stable patched v27 release when available
 
 ## Remaining work
 - [ ] Streaming responses and conversation persistence

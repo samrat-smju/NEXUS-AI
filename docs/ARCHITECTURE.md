@@ -31,6 +31,10 @@
 - .env*, .git, dependencies, and build/release directories are excluded.
 - File reads are limited to regular text files no larger than 200 KB.
 
+## Build dependency security
+
+The Windows packager uses Electron Builder 27.0.0-alpha.18 because the stable 26.x line still pins vulnerable `tar` 7.x. Its transitive toolchain is overridden to patched `@electron/asar` 4.x, `@electron/universal` 3.x, `node-gyp` 13.2.x, and `semver` 7.8.6. The prerelease builder selection is intentional and should be revisited when the stable v27 release is available.
+
 ## Validation levels
 
 - GitHub Actions Linux job runs typechecks, compilation, renderer build, and security unit tests.
