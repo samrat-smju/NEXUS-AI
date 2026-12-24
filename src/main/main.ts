@@ -1,5 +1,5 @@
 import {
-  app, BrowserWindow, dialog, ipcMain, safeStorage, shell,
+  app, BrowserWindow, dialog, ipcMain, safeStorage, session, shell,
   type IpcMainInvokeEvent
 } from 'electron';
 import Anthropic from '@anthropic-ai/sdk';
@@ -176,6 +176,78 @@ async function runAntigravityTask(workspace: string, prompt: string): Promise<st
   }
 }
 
+async function launchDesktopApp(executable: string): Promise<void> {
+  await new Promise<void>((resolve, reject) => {
+    const child = spawn(executable, [], { detached: true, stdio: 'ignore', windowsHide: false });
+    child.once('error', (error) => reject(new Error('Could not open ' + executable + ': ' + error.message)));
+    child.once('spawn', () => { child.unref(); resolve(); });
+  });
+}
+
+async function handleLocalVoiceCommand(rawCommand: unknown): Promise<{ handled: boolean; message: string }> {
+  if (typeof rawCommand !== 'string') {
+    throw new Error('Invalid local command request.');
+  }
+  // The local shortcut parser should never block a regular long-form AI prompt.
+  if (!rawCommand.trim() || rawCommand.length > 1200) {
+    return { handled: false, message: '' };
+  }
+  const command = rawCommand.trim().toLowerCase().replace(/[.!?]+$/g, '').replace(/^(hey\s+)?nexus[,\s:]+/, '').replace(/\s+/g, ' ').replace(/\bplease\b/g, '').trim();
+  const apps: Record<string, { executable: string; label: string }> = {
+    'notepad': { executable: 'notepad.exe', label: 'Notepad' },
+    'calculator': { executable: 'calc.exe', label: 'Calculator' },
+    'calc': { executable: 'calc.exe', label: 'Calculator' },
+    'file explorer': { executable: 'explorer.exe', label: 'File Explorer' },
+    'explorer': { executable: 'explorer.exe', label: 'File Explorer' },
+    'vs code': { executable: 'code', label: 'Visual Studio Code' },
+    'visual studio code': { executable: 'code', label: 'Visual Studio Code' },
+    'edge': { executable: 'msedge', label: 'Microsoft Edge' },
+    'microsoft edge': { executable: 'msedge', label: 'Microsoft Edge' },
+    'chrome': { executable: 'chrome', label: 'Google Chrome' },
+    'google chrome': { executable: 'chrome', label: 'Google Chrome' }
+  };
+  const appMatch = command.match(/^open (notepad|calculator|calc|file explorer|explorer|vs code|visual studio code|edge|microsoft edge|chrome|google chrome)$/);
+  if (appMatch) {
+    const item = apps[appMatch[1]];
+    await launchDesktopApp(item.executable);
+    return { handled: true, message: 'Opened ' + item.label + '.' };
+  }
+  if (command === 'open downloads' || command === 'open my downloads folder') {
+    const error = await shell.openPath(app.getPath('downloads'));
+    if (error) throw new Error('Could not open Downloads: ' + error);
+    return { handled: true, message: 'Opened your Downloads folder.' };
+  }
+  if (command === 'open workspace' || command === 'open project folder' || command === 'open my project folder') {
+    if (!selectedWorkspace) throw new Error('Choose a project folder in NEXUS AI first.');
+    const folder = await getSelectedWorkspace(selectedWorkspace);
+    const error = await shell.openPath(folder);
+    if (error) throw new Error('Could not open the selected workspace: ' + error);
+    return { handled: true, message: 'Opened your selected project folder.' };
+  }
+  if (command === 'what time is it' || command === 'tell me the time') {
+    return { handled: true, message: 'The current time is ' + new Date().toLocaleTimeString() + '.' };
+  }
+  const searchMatch = command.match(/^search (?:the web )?for (.+)$/);
+  if (searchMatch) {
+    const url = new URL('https://www.google.com/search');
+    url.searchParams.set('q', searchMatch[1]);
+    await shell.openExternal(url.toString());
+    return { handled: true, message: 'Opened a web search for: ' + searchMatch[1] + '.' };
+  }
+  const websiteInput = rawCommand.trim().replace(/^(hey\s+)?nexus[,\s:]+/i, '').replace(/\s+please$/i, '');
+  const websiteMatch = websiteInput.match(/^open website\s+(https?:\/\/\S+)$/i);
+  if (websiteMatch) {
+    let url: URL;
+    try { url = new URL(websiteMatch[1]); } catch { throw new Error('That website address is not valid.'); }
+    if (!['https:', 'http:'].includes(url.protocol) || !url.hostname || url.username || url.password) {
+      throw new Error('Only normal HTTP or HTTPS website addresses can be opened.');
+    }
+    await shell.openExternal(url.toString());
+    return { handled: true, message: 'Opened ' + url.hostname + '.' };
+  }
+  return { handled: false, message: '' };
+}
+
 function assertTrustedSender(event: IpcMainInvokeEvent): void {
   const frame = event.senderFrame;
   if (!frame || frame !== event.sender.mainFrame || !isTrustedRendererUrl(frame.url, app.isPackaged, app.getAppPath())) {
@@ -220,6 +292,16 @@ async function createWindow(): Promise<void> {
 }
 
 app.whenReady().then(async () => {
+  // Grant microphone access only to NEXUS's trusted top-level renderer.
+  // No other Electron permission is enabled by this handler.
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+    const trustedRenderer = isTrustedRendererUrl(
+      webContents.getURL(),
+      app.isPackaged,
+      app.getAppPath()
+    );
+    callback(permission === 'media' && trustedRenderer);
+  });
   registerIpcHandler('nexus:save-key', async (providerValue, keyValue) => {
     if (providerValue !== 'claude' && providerValue !== 'openai') throw new Error('Unsupported API provider.');
     if (typeof keyValue !== 'string' || keyValue.trim().length < 10 || keyValue.length > 500) throw new Error('Enter a valid provider API key.');
@@ -282,6 +364,8 @@ app.whenReady().then(async () => {
     if (typeof rawUrl !== 'string' || !isSafeExternalUrl(rawUrl)) throw new Error('This URL is not on the approved provider documentation list.');
     await shell.openExternal(rawUrl);
   });
+
+  registerIpcHandler('nexus:local-command', async (rawCommand) => handleLocalVoiceCommand(rawCommand));
 
   await createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) void createWindow(); });

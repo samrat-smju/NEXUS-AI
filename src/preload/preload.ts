@@ -11,5 +11,6 @@ contextBridge.exposeInMainWorld('nexus', {
   chat: (provider: Provider, messages: Message[]) => ipcRenderer.invoke('nexus:chat', provider, messages),
   codexTask: (workspace: string, prompt: string) => ipcRenderer.invoke('nexus:codex-task', workspace, prompt),
   antigravityTask: (workspace: string, prompt: string) => ipcRenderer.invoke('nexus:antigravity-task', workspace, prompt),
-  openUrl: (url: string) => ipcRenderer.invoke('nexus:open-url', url)
+  openUrl: (url: string) => ipcRenderer.invoke('nexus:open-url', url),
+  runLocalCommand: (command: string) => ipcRenderer.invoke('nexus:local-command', command)
 });

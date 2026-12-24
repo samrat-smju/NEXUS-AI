@@ -11,6 +11,7 @@ declare global {
       codexTask(workspace: string, prompt: string): Promise<string>;
       antigravityTask(workspace: string, prompt: string): Promise<string>;
       openUrl(url: string): Promise<void>;
+      runLocalCommand(command: string): Promise<{ handled: boolean; message: string }>;
     };
   }
 }
