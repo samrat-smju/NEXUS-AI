@@ -1,6 +1,12 @@
 # NEXUS AI
 
-A Windows-first Electron desktop workspace for AI-assisted software development.
+A Windows-first Electron desktop workspace for AI-assisted software development, now with a voice-input preview.
+
+## Voice assistant
+
+Use the microphone in the workspace composer to dictate commands in English (US), Bangla (Bangladesh), or English (India). NEXUS AI can optionally speak provider responses aloud. Transcript review is the default; enable Auto-send voice only when you are comfortable sending recognized speech directly to the selected provider.
+
+Voice input is a hands-free input method, not unrestricted Windows control. It uses the currently selected provider and inherits existing sandbox and workspace limits. Speech recognition availability depends on the Electron/Windows runtime and may require an online speech service. See [Voice Assistant documentation](docs/VOICE_ASSISTANT.md) for setup, privacy notes, and limitations.
 
 ## Clone and run
 
@@ -86,4 +92,4 @@ Open a pull request targeting main. Do not force-push to the main branch. Never 
 
 The Windows packager currently uses Electron Builder 27.0.0-alpha.18 to obtain patched archive/build dependencies. This is a prerelease toolchain and is covered by the Windows installer CI job.
 
-This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5.6 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
+This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5.6 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, voice input preview, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
