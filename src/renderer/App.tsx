@@ -46,6 +46,12 @@ export default function App() {
     const value=(valueOverride??prompt).trim();if(!value||busy)return;
     const next=[...messages,{role:'user' as const,content:value}];setMessages(next);setPrompt('');setBusy(true);
     try{
+      const local=await window.nexus.runLocalCommand(value);
+      if(local.handled){
+        setMessages([...next,{role:'assistant',content:local.message}]);
+        if(speakReplies)speakText(local.message,voiceLanguage);
+        return;
+      }
       let answer:string;
       if(provider==='codex'){if(!workspace)throw new Error('Choose a project folder before using Codex.');answer=await window.nexus.codexTask(workspace,value);}
       else if(provider==='antigravity'){if(!workspace)throw new Error('Choose a project folder before using Antigravity.');answer=await window.nexus.antigravityTask(workspace,value);}
@@ -119,7 +125,7 @@ export default function App() {
             </div>
             <div className="voice-status" aria-live="polite">{voiceStatus}</div>
             <textarea value={prompt} onChange={e=>setPrompt(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send();}}} placeholder="Type or speak what you want NEXUS AI to do…" rows={2}/>
-            <div className="composer-foot"><span>Choose Codex or Antigravity for workspace agent tasks.</span><button className="send-btn" disabled={busy||!prompt.trim()} onClick={()=>void send()}><Send size={15}/> Send</button></div>
+            <div className="composer-foot"><span>Local shortcuts: open Notepad, Calculator, VS Code, Downloads, workspace, or search the web.</span><button className="send-btn" disabled={busy||!prompt.trim()} onClick={()=>void send()}><Send size={15}/> Send</button></div>
           </div>
         </section>
       </>:<section className="settings-page">
