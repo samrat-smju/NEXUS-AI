@@ -1,31 +1,19 @@
 # Roadmap
 
 ## Foundation
-- [x] Electron/React/TypeScript desktop shell
-- [x] Claude Code project instructions
-- [x] Workspace MCP server starter
-- [ ] Reproducible dependency installation and CI verification
+- [x] Electron, React, and TypeScript desktop shell
+- [x] Claude and GPT API chat adapters
+- [x] Encrypted local API-key storage
+- [x] Codex and Antigravity login launchers
+- [x] Workspace selection and Antigravity task delegation
+- [x] Claude Code and general agent instructions
+- [x] Read-only workspace MCP starter
 
-## Provider integrations
-- [ ] Harden Claude API adapter and streamed responses
-- [ ] Harden OpenAI API adapter and streamed responses
-- [ ] Document Codex CLI sign-in and capability boundaries
-- [ ] Document Antigravity CLI sign-in and subprocess integration
-- [ ] Add provider connection health checks
-
-## Agent orchestration
-- [ ] Planner and task decomposition
-- [ ] Coding, review, debugging, research, and test agents
-- [ ] User-approved tool execution and patch review
-- [ ] Shared task state and audit trail
-
-## Git and project workflows
-- [ ] Repository status and diff viewer
-- [ ] Branch/commit workflow with user confirmation
-- [ ] GitHub integration through official APIs
-- [ ] Pull request preparation and review assistance
-
-## Release
-- [ ] Windows NSIS installer verification
-- [ ] Signing and update strategy
-- [ ] Security review and threat model
+## Next
+- [ ] Streaming responses and conversation persistence
+- [ ] Provider model discovery and health checks
+- [ ] Workspace diff preview and user-approved file edits
+- [ ] Codex CLI task delegation with explicit sandbox selection
+- [ ] Multi-agent planner, coder, reviewer, and tester
+- [ ] Git branch, diff, commit, and push workflow
+- [ ] End-to-end Windows tests and signed installer

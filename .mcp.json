@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nexus-workspace": {
+      "command": "node",
+      "args": ["tools/mcp-server/dist/index.js"],
+      "env": { "NEXUS_WORKSPACE": "." }
+    }
+  }
+}

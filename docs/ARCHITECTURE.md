@@ -1,23 +1,13 @@
 # Architecture
 
-## Process model
-
-NEXUS AI uses Electron with a strict separation between the privileged main process, the preload bridge, and the renderer UI.
-
-- **Main:** provider adapters, workspace operations, process launching, credential storage, and IPC validation.
-- **Preload:** a narrow, typed API exposed to the renderer.
-- **Renderer:** React interface only; no direct Node.js or unrestricted filesystem access.
-- **MCP server:** a separate process exposing explicitly scoped, read-only workspace tools.
+NEXUS AI uses three application trust boundaries:
+- **Main process:** provider API clients, encrypted credential storage, CLI subprocesses, and IPC validation.
+- **Preload:** a narrow typed API exposed to the renderer.
+- **Renderer:** React UI only, without Node.js or unrestricted filesystem access.
+- **MCP server:** optional read-only workspace listing and file-reading tools.
 
 ## Provider boundaries
+Claude and GPT use user-supplied API keys encrypted with Electron safeStorage. ChatGPT account login is delegated to the official Codex CLI. Google Antigravity login and agent tasks are delegated to its official CLI. Consumer plan entitlements and developer API billing are distinct.
 
-Provider connections are separate adapters. API-key access, ChatGPT/Codex account authorization, Claude access, and Antigravity CLI login are distinct. Each adapter must use documented, supported authentication. Do not infer API entitlements from a consumer subscription.
-
-## Security principles
-
-- Context isolation enabled and Node integration disabled.
-- Validate all IPC messages.
-- Minimize filesystem scope and require explicit consent for writes.
-- Avoid shell interpolation; pass process arguments as arrays.
-- Never log credentials.
-- Keep secrets out of source control.
+## Security
+Keep context isolation enabled and Node integration disabled. Validate IPC arguments. Use spawn argument arrays instead of shell interpolation. Require explicit workspace selection for local agent tasks. Never extract CLI credentials or bypass provider permission settings.
