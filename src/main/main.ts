@@ -1,5 +1,5 @@
 import {
-  app, BrowserWindow, dialog, ipcMain, safeStorage, shell,
+  app, BrowserWindow, dialog, ipcMain, safeStorage, session, shell,
   type IpcMainInvokeEvent
 } from 'electron';
 import Anthropic from '@anthropic-ai/sdk';
@@ -220,6 +220,16 @@ async function createWindow(): Promise<void> {
 }
 
 app.whenReady().then(async () => {
+  // Grant microphone access only to NEXUS's trusted top-level renderer.
+  // No other Electron permission is enabled by this handler.
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+    const trustedRenderer = isTrustedRendererUrl(
+      webContents.getURL(),
+      app.isPackaged,
+      app.getAppPath()
+    );
+    callback(permission === 'media' && trustedRenderer);
+  });
   registerIpcHandler('nexus:save-key', async (providerValue, keyValue) => {
     if (providerValue !== 'claude' && providerValue !== 'openai') throw new Error('Unsupported API provider.');
     if (typeof keyValue !== 'string' || keyValue.trim().length < 10 || keyValue.length > 500) throw new Error('Enter a valid provider API key.');
