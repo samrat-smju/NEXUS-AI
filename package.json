@@ -1,15 +1,20 @@
 {
   "name": "nexus-ai",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "AI-assisted desktop development workspace",
   "main": "dist-electron/main/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && npm run build:electron && electron .\"",
-    "build": "npm run typecheck && npm run build:electron && vite build && electron-builder",
+    "build": "npm run typecheck && npm run build:electron && npm run build:mcp && vite build && electron-builder",
     "build:electron": "tsc -p tsconfig.electron.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:renderer": "vite build",
     "build:mcp": "tsc -p tsconfig.mcp.json",
+    "typecheck:renderer": "tsc -p tsconfig.json --noEmit",
+    "typecheck:electron": "tsc -p tsconfig.electron.json --noEmit",
+    "typecheck:mcp": "tsc -p tsconfig.mcp.json --noEmit",
+    "typecheck": "npm run typecheck:renderer && npm run typecheck:electron && npm run typecheck:mcp",
+    "check:ci": "npm run typecheck && npm run build:electron && npm run build:mcp && npm run build:renderer",
     "preview": "vite preview"
   },
   "dependencies": {
