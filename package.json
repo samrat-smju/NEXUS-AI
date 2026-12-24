@@ -45,6 +45,7 @@
   "build": {
     "appId": "com.nexusai.desktop",
     "productName": "NEXUS AI",
+    "publish": null,
     "directories": {
       "output": "release"
     },
