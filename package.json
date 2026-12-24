@@ -48,11 +48,6 @@
     "directories": {
       "output": "release"
     },
-    "files": [
-      "dist/**/*",
-      "dist-electron/**/*",
-      "package.json"
-    ],
     "win": {
       "target": [
         "nsis"
@@ -61,6 +56,14 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
+    },
+    "publish": null,
+    "fileOptions": {
+      "files": [
+        "dist/**/*",
+        "dist-electron/**/*",
+        "package.json"
+      ]
     }
   },
   "author": "NEXUS AI Contributors",

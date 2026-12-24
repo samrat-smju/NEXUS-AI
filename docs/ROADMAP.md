@@ -12,6 +12,7 @@
 - [x] Claude Code instructions and /verify command
 - [x] Linux CI checks, security tests, dependency audit gate, and Windows installer build workflow
 - [ ] Replace Electron Builder 27 prerelease with a stable patched v27 release when available
+- [ ] Add Authenticode signing and signed update manifests before enabling automatic updates
 
 ## Remaining work
 - [ ] Streaming responses and conversation persistence

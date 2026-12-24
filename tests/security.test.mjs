@@ -10,6 +10,14 @@ const require = createRequire(import.meta.url);
 const { isPathInside, isSafeExternalUrl, isTrustedRendererUrl } = require('../dist-electron/main/security.js');
 const mcpSecurity = await import('../tools/mcp-server/dist/path-security.js');
 
+const packageConfig = JSON.parse(await fs.readFile(new URL('../package.json', import.meta.url), 'utf8'));
+
+test('unsigned Windows builds do not generate an auto-update feed', () => {
+  assert.equal(packageConfig.build.publish, null);
+  assert.equal('files' in packageConfig.build, false);
+  assert.ok(Array.isArray(packageConfig.build.fileOptions.files));
+});
+
 test('path containment accepts the root and children but rejects siblings and traversal', () => {
   const root = path.resolve('workspace');
   assert.equal(isPathInside(root, root), true);

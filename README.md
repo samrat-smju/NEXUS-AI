@@ -86,4 +86,6 @@ Open a pull request targeting main. Do not force-push to the main branch. Never 
 
 The Windows packager currently uses Electron Builder 27.0.0-alpha.18 to obtain patched archive/build dependencies. This is a prerelease toolchain and is covered by the Windows installer CI job.
 
+Automatic update metadata is deliberately disabled until NEXUS AI has a code-signing certificate and a signed update pipeline. The installer is currently an unsigned downloadable build; do not use this configuration for publishing silent automatic updates.
+
 This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5.6 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
