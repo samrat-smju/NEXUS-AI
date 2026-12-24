@@ -8,6 +8,7 @@ declare global {
       loginAntigravity(): Promise<{ started: boolean; message: string }>;
       chooseWorkspace(): Promise<string | null>;
       chat(provider: 'claude' | 'openai', messages: { role: 'user' | 'assistant'; content: string }[]): Promise<string>;
+      codexTask(workspace: string, prompt: string): Promise<string>;
       antigravityTask(workspace: string, prompt: string): Promise<string>;
       openUrl(url: string): Promise<void>;
     };
