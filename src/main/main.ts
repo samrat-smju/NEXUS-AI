@@ -230,7 +230,8 @@ async function handleLocalVoiceCommand(rawCommand: unknown): Promise<{ handled: 
     await shell.openExternal(url.toString());
     return { handled: true, message: 'Opened a web search for: ' + searchMatch[1] + '.' };
   }
-  const websiteMatch = command.match(/^open website\s+(https?:\/\/\S+)$/i);
+  const websiteInput = rawCommand.trim().replace(/^(hey\s+)?nexus[,\s:]+/i, '').replace(/\s+please$/i, '');
+  const websiteMatch = websiteInput.match(/^open website\s+(https?:\/\/\S+)$/i);
   if (websiteMatch) {
     let url: URL;
     try { url = new URL(websiteMatch[1]); } catch { throw new Error('That website address is not valid.'); }
