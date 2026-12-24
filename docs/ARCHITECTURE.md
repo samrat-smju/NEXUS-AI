@@ -9,7 +9,7 @@
 
 ## Provider boundaries
 
-- Claude and GPT API clients use user-supplied API keys stored with Electron safeStorage.
+- Claude Sonnet 5 and GPT-6.3 Astra API clients use user-supplied API keys stored with Electron safeStorage.
 - ChatGPT account sign-in is delegated to the official Codex CLI. Codex task execution uses read-only sandbox mode in the selected project.
 - Google Antigravity login and headless agent tasks use the official Antigravity CLI. Tasks pass the CLI sandbox flag; sandbox availability depends on operating-system/runtime support.
 - Consumer subscription entitlements and developer API billing are separate.

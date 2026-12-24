@@ -1,12 +1,12 @@
 {
   "name": "nexus-ai",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "AI-assisted desktop development workspace",
   "main": "dist-electron/main/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && npm run build:electron && electron .\"",
-    "build": "npm run typecheck && npm run build:electron && npm run build:mcp && vite build && electron-builder",
+    "build": "npm run typecheck && npm run build:electron && npm run build:mcp && vite build && electron-builder --publish never",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:renderer": "vite build",
     "build:mcp": "tsc -p tsconfig.mcp.json",
@@ -20,11 +20,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "cross-spawn": "^8.0.0",
     "lucide-react": "^0.468.0",
-    "openai": "^6.15.0",
+    "openai": "^7.82.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "zod": "^3.24.1"
@@ -61,5 +61,9 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     }
+  },
+  "author": "NEXUS AI Contributors",
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

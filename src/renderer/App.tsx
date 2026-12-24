@@ -77,7 +77,7 @@ export default function App() {
         <div className="settings-card"><div className="settings-card-head"><div className="provider-logo openai">✳</div><div><h3>OpenAI Platform API</h3><p>GPT models · API key</p></div><span className={status.openai?'status on':'status'}>{status.openai?'Connected':'Not connected'}</span></div><label>OpenAI API key</label><input type="password" value={openaiKey} onChange={e=>setOpenaiKey(e.target.value)} placeholder="sk-…" autoComplete="off"/><button className="primary" disabled={!openaiKey.trim()} onClick={()=>void save('openai',openaiKey)}>Save OpenAI API key <Check size={15}/></button><small className="hint">This is separate from ChatGPT account login. API usage may incur separate charges.</small></div>
         <div className="security-note"><ShieldCheck size={18}/><div><b>Private by design</b><p>NEXUS AI never asks for provider passwords or reads browser profiles. API keys use OS-protected encryption; CLI credentials remain under provider control.</p></div></div>
       </section>}
-      <footer><Activity size={13}/> NEXUS AI v0.2.0 <span>•</span> Local credentials encrypted</footer>
+      <footer><Activity size={13}/> NEXUS AI v0.3.1 <span>•</span> Local credentials encrypted</footer>
     </main>
   </div>;
 }

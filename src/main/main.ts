@@ -113,15 +113,15 @@ async function chatWithProvider(provider: Provider, messages: ChatMessage[]): Pr
   if (!key) throw new Error('Connect this provider in Settings first.');
   if (provider === 'claude') {
     const result = await new Anthropic({ apiKey: key }).messages.create({
-      model: 'claude-sonnet-4-5',
-      max_tokens: 1800,
+      model: 'claude-sonnet-5',
+      max_tokens: 8192,
       system: 'You are NEXUS AI, a helpful software development assistant. Be clear and practical.',
       messages
     });
     return result.content.filter((part) => part.type === 'text').map((part) => part.text).join('\n');
   }
   const result = await new OpenAI({ apiKey: key }).responses.create({
-    model: 'gpt-4.1',
+    model: 'gpt-6.3-astra',
     instructions: 'You are NEXUS AI, a helpful software development assistant. Be clear and practical.',
     input: messages.map((message) => ({ role: message.role, content: message.content }))
   });
@@ -256,7 +256,7 @@ app.whenReady().then(async () => {
 
   registerIpcHandler('nexus:choose-workspace', async () => {
     const result = await dialog.showOpenDialog({ properties: ['openDirectory', 'createDirectory'] });
-    if (result.canceled || !result.filePaths[0]) { selectedWorkspace = null; return null; }
+    if (result.canceled || !result.filePaths[0]) return selectedWorkspace;
     const chosen = await fs.realpath(result.filePaths[0]);
     if (!(await fs.stat(chosen)).isDirectory()) throw new Error('Choose a directory.');
     selectedWorkspace = chosen;
