@@ -35,8 +35,9 @@ The workspace composer supports:
 
 - Speech recognition support varies by Electron/Chromium build, Windows configuration, language, and speech service availability.
 - Bangla recognition or spoken output depends on the installed/runtime-supported speech services and voices.
+- A small allowlist of local phrases can open Notepad, Calculator, File Explorer, VS Code, Edge, Chrome, Downloads, or the selected workspace; it can also open a website, run a Google search, and tell the local time. Prefix shortcuts with “NEXUS” or “Hey NEXUS” if desired.
 - The app does not clone a user's voice, identify a speaker biometrically, or learn a custom voice profile.
-- This release does not provide unrestricted app launching, arbitrary shell execution, global hotword detection, or continuous background listening.
+- This release does not provide unrestricted app launching, arbitrary shell execution, global hotword detection, or continuous background listening. Local desktop actions are limited to the explicit allowlist implemented in the Electron main process.
 - If recognition is unavailable, use the existing text composer.
 
 ## Next engineering steps
