@@ -89,6 +89,8 @@ async function runAntigravity(workspace: string, prompt: string) {
     throw error;
   }
 }
+let selectedWorkspace: string | null = null;
+
 async function createWindow() {
   const win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 1000, minHeight: 700,
@@ -125,7 +127,9 @@ app.whenReady().then(async () => {
   });
   ipcMain.handle('nexus:choose-workspace', async () => {
     const result = await dialog.showOpenDialog({ properties: ['openDirectory', 'createDirectory'] });
-    return result.canceled ? null : result.filePaths[0];
+    if (result.canceled || !result.filePaths[0]) { selectedWorkspace = null; return null; }
+    selectedWorkspace = await fs.realpath(result.filePaths[0]);
+    return selectedWorkspace;
   });
   ipcMain.handle('nexus:chat', async (_event, provider: Provider, rawMessages: unknown) => {
     if (!['claude', 'openai'].includes(provider)) throw new Error('This provider uses its own official CLI workflow.');
@@ -133,7 +137,8 @@ app.whenReady().then(async () => {
   });
   ipcMain.handle('nexus:antigravity-task', async (_event, workspace: string, prompt: string) => {
     if (typeof workspace !== 'string' || !path.isAbsolute(workspace) || typeof prompt !== 'string') throw new Error('Invalid workspace or prompt.');
-    return runAntigravity(workspace, prompt);
+    if (!selectedWorkspace || path.resolve(workspace) !== selectedWorkspace) throw new Error('Select this workspace using the folder picker before running an agent task.');
+    return runAntigravity(selectedWorkspace, prompt);
   });
   ipcMain.handle('nexus:open-url', async (_event, url: string) => {
     const parsed = new URL(url);

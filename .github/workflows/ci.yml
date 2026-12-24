@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-\${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,8 +24,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      # npm caching is intentionally disabled until a lockfile is committed.
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Run type checks and compile projects
-        run: npm run check:ci
+      - name: Run project verification
+        run: npm run verify

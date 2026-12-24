@@ -15,7 +15,8 @@
     "typecheck:mcp": "tsc -p tsconfig.mcp.json --noEmit",
     "typecheck": "npm run typecheck:renderer && npm run typecheck:electron && npm run typecheck:mcp",
     "check:ci": "npm run typecheck && npm run build:electron && npm run build:mcp && npm run build:renderer",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify": "npm run check:ci"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
@@ -41,9 +42,22 @@
   "build": {
     "appId": "com.nexusai.desktop",
     "productName": "NEXUS AI",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "dist-electron/**/*", "package.json"],
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
