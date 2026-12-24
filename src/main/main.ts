@@ -185,8 +185,12 @@ async function launchDesktopApp(executable: string): Promise<void> {
 }
 
 async function handleLocalVoiceCommand(rawCommand: unknown): Promise<{ handled: boolean; message: string }> {
-  if (typeof rawCommand !== 'string' || !rawCommand.trim() || rawCommand.length > 1200) {
-    throw new Error('Enter a voice command between 1 and 1,200 characters.');
+  if (typeof rawCommand !== 'string') {
+    throw new Error('Invalid local command request.');
+  }
+  // The local shortcut parser should never block a regular long-form AI prompt.
+  if (!rawCommand.trim() || rawCommand.length > 1200) {
+    return { handled: false, message: '' };
   }
   const command = rawCommand.trim().toLowerCase().replace(/[.!?]+$/g, '').replace(/^(hey\s+)?nexus[,\s:]+/, '').replace(/\s+/g, ' ').replace(/\bplease\b/g, '').trim();
   const apps: Record<string, { executable: string; label: string }> = {
