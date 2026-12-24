@@ -1,19 +1,23 @@
 # Roadmap
 
-## Foundation
-- [x] Electron, React, and TypeScript desktop shell
+## Implemented foundation
+- [x] Electron, React, TypeScript desktop application
 - [x] Claude and GPT API chat adapters
 - [x] Encrypted local API-key storage
-- [x] Codex and Antigravity login launchers
-- [x] Workspace selection and Antigravity task delegation
-- [x] Claude Code and general agent instructions
-- [x] Read-only workspace MCP starter
+- [x] Codex CLI login and read-only workspace execution
+- [x] Antigravity CLI login and sandboxed one-shot workspace execution
+- [x] Native project-folder selection and revalidation
+- [x] Electron sender, navigation, popup, and CSP protections
+- [x] Read-only MCP workspace tools with traversal/symlink guards
+- [x] Claude Code instructions and /verify command
+- [x] Linux CI checks and Windows installer build workflow
 
-## Next
+## Remaining work
 - [ ] Streaming responses and conversation persistence
 - [ ] Provider model discovery and health checks
-- [ ] Workspace diff preview and user-approved file edits
-- [ ] Codex CLI task delegation with explicit sandbox selection
+- [ ] Renderer UI for Codex approval / workspace-write mode
+- [ ] User-reviewed file diff and patch apply workflow
 - [ ] Multi-agent planner, coder, reviewer, and tester
 - [ ] Git branch, diff, commit, and push workflow
-- [ ] End-to-end Windows tests and signed installer
+- [ ] Installer signing, update mechanism, and release publishing
+- [ ] Manual end-to-end tests for provider accounts and APIs

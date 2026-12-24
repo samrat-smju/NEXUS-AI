@@ -1,20 +1,16 @@
 # /verify — NEXUS AI project verification
 
-Run a read-only verification pass before making any code changes.
+Perform a read-only audit. Do not modify source files, commit, push, or change Git history.
 
 1. Read CLAUDE.md, README.md, docs/ARCHITECTURE.md, and docs/ROADMAP.md.
 2. Inspect Git state with git status --short, git branch --show-current, and git log -5 --oneline.
-3. Run npm install only if dependencies are missing.
-4. Run npm run verify and capture the actual exit code and output.
-5. Run git diff --check.
-6. Review Electron security boundaries: context isolation, node integration, IPC validation, credential handling, subprocess argument handling, and selected-workspace enforcement.
-7. Review MCP path handling for traversal, symlinks, .env files, .git, and dependency/build directories.
-8. Check that no secrets or generated artifacts are tracked.
-9. Do not modify files during this verification command. Do not run destructive commands, commit, push, or change Git history.
+3. Run npm run verify and capture the real exit code and relevant output.
+4. Run git diff --check.
+5. Review Electron security: main-frame IPC sender validation, context isolation, sandbox, navigation/popup restrictions, CSP, API-key storage, and shell-external URL allowlisting.
+6. Review provider flows against official docs: Codex CLI login/status/exec flags and Antigravity login/status/headless/sandbox flags.
+7. Review workspace selection, path revalidation, subprocess output/timeout limits, and Windows command launching.
+8. Review MCP path handling for traversal, symlink escape, .env*, .git, dependency/build/release directories, and file size limit.
+9. Confirm no real secrets, local credential stores, node_modules, or build output are tracked.
+10. Do not claim CI verifies live provider logins, actual API billing, or an interactive Windows session.
 
-Return a concise report with:
-- PASS / FAIL / NOT RUN for each check.
-- Exact failing command and relevant error output.
-- Security findings ranked Critical / High / Medium / Low.
-- Files and line numbers for findings.
-- A clear statement that a CI pass is not the same as a tested Windows installer or live provider login.
+Return PASS / FAIL / NOT RUN for each category, exact failures, security findings ranked Critical / High / Medium / Low with file paths/line numbers, and a concise remediation list.

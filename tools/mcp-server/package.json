@@ -1,1 +1,10 @@
-{"name":"nexus-workspace-mcp","version":"0.1.0","private":true,"type":"module"}
+{
+  "name": "nexus-workspace-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p ../../tsconfig.mcp.json"
+  },
+  "description": "Read-only MCP workspace inspection server for NEXUS AI"
+}

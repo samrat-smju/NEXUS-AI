@@ -1,11 +1,9 @@
 # NEXUS AI
 
-NEXUS AI is a Windows-first Electron desktop workspace for AI-assisted software development.
-
-## GitHub repository
-https://github.com/samrat-smju/NEXUS-AI
+A Windows-first Electron desktop workspace for AI-assisted software development.
 
 ## Clone and run
+
 ~~~powershell
 git clone https://github.com/samrat-smju/NEXUS-AI.git
 cd NEXUS-AI
@@ -13,71 +11,76 @@ npm install
 npm run dev
 ~~~
 
-## Keep your local copy in sync
+## Build and verify
+
+~~~powershell
+npm run verify
+npm run build
+~~~
+
+- `npm run verify` runs TypeScript checks, compiles Electron and MCP code, builds the renderer, and runs security unit tests.
+- `npm run build` additionally packages the desktop app. GitHub Actions builds the Windows installer and uploads it as a workflow artifact.
+
+## Requirements
+
+- Node.js 22.13 or later (Node.js 24 recommended).
+- npm 10 or later.
+- Windows 10/11 for the NSIS installer.
+
+## Provider connections
+
+Open Settings in NEXUS AI:
+
+- **Claude API:** enter an Anthropic API key.
+- **GPT API:** enter an OpenAI Platform API key. This is separate from ChatGPT plan access and is billed independently.
+- **ChatGPT / Codex:** install the official Codex CLI, click Connect ChatGPT, and complete its browser sign-in. NEXUS AI uses Codex CLI execution with a read-only sandbox for project questions.
+- **Google Antigravity:** install the official Antigravity CLI and click Connect Google account. NEXUS AI uses the official CLI with the sandbox flag for selected-workspace tasks.
+
+NEXUS AI never asks for provider passwords or reads browser profiles/private CLI credentials. Codex and Antigravity sessions remain managed by their official tools.
+
+## MCP for Claude Code
+
+Build the MCP server once:
+
+~~~powershell
+npm run build:mcp
+~~~
+
+The repository's .mcp.json configures a local read-only workspace server with workspace summary, safe folder listing, and bounded text-file reading. It rejects traversal, symlink escapes, environment files, source-control metadata, dependency directories, and generated output.
+
+After building it, Claude Code can discover the configured nexus-workspace server when you open this project.
+
+## Claude Code verification
+
+This repository includes CLAUDE.md and the /verify custom command.
+
+~~~text
+/verify
+~~~
+
+Or run the same checks directly:
+
+~~~powershell
+npm run verify
+git diff --check
+git status --short
+~~~
+
+Claude's report should distinguish automated checks from a live Windows install, provider account sign-in, and API calls.
+
+## Git workflow
+
 ~~~powershell
 git switch main
 git pull --ff-only origin main
-~~~
-
-Create a feature branch before making changes:
-~~~powershell
 git switch -c feature/your-change
 git add .
 git commit -m "Describe your change"
 git push -u origin feature/your-change
 ~~~
-Open a pull request on GitHub to merge work into main. Avoid force-pushing to main.
 
-## Requirements
-- Node.js 20+ and npm.
-- Windows 10/11, macOS, or Linux.
-- Install the official Codex CLI and/or Antigravity CLI for account-based workflows.
+Open a pull request targeting main. Do not force-push to the main branch. Never commit API keys, .env files, tokens, local credential stores, node_modules, or build output.
 
-## Run and build
-~~~powershell
-npm install
-npm run dev
-npm run build
-~~~
+## Current limitations
 
-## Provider setup
-Open Settings in NEXUS AI:
-- **Claude API:** enter an Anthropic API key.
-- **GPT API:** enter an OpenAI Platform API key. This is billed separately from ChatGPT subscriptions.
-- **ChatGPT account:** install the official Codex CLI, choose Connect ChatGPT, and complete its login.
-- **Google Antigravity:** install its official CLI and choose Connect Google account.
-
-NEXUS AI does not ask for provider passwords, inspect browser profiles, or copy private CLI tokens. Provider CLI sessions remain managed by their respective tools and the operating system.
-
-## Git configuration
-Check the remote:
-~~~powershell
-git remote -v
-~~~
-Expected origin:
-~~~text
-https://github.com/samrat-smju/NEXUS-AI.git
-~~~
-Correct it if needed:
-~~~powershell
-git remote set-url origin https://github.com/samrat-smju/NEXUS-AI.git
-~~~
-Set your Git author information once on your PC:
-~~~powershell
-git config --global user.name "Your Name"
-git config --global user.email "your-verified-github-email@example.com"
-~~~
-Use Git Credential Manager or GitHub CLI for authentication. Never put a GitHub token in a remote URL or commit it to this repository.
-
-## Checks
-~~~powershell
-npm run typecheck
-npm run check:ci
-~~~
-CI does not enable npm caching until package-lock.json is committed. This avoids setup-node failing because the lockfile is missing.
-
-## Security
-The renderer has no Node integration and uses a narrow preload bridge. Credentials are encrypted with Electron safeStorage; key saving fails closed if encryption is unavailable. CLI processes are launched with argument arrays. Agent tasks require a user-selected workspace and do not use permission-bypass flags.
-
-## Current scope
-This is a starter desktop application. Claude/GPT API chat, account login launchers, and Antigravity workspace task delegation are included. Full multi-agent orchestration, extensive Git automation, streaming polish, installer signing, and end-to-end Windows testing remain on the roadmap.
+This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude/GPT API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
