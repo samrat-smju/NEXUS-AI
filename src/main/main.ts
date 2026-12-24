@@ -113,7 +113,7 @@ async function chatWithProvider(provider: Provider, messages: ChatMessage[]): Pr
   if (!key) throw new Error('Connect this provider in Settings first.');
   if (provider === 'claude') {
     const result = await new Anthropic({ apiKey: key }).messages.create({
-      model: 'claude-sonnet-5',
+      model: 'claude-sonnet-5-6',
       max_tokens: 8192,
       system: 'You are NEXUS AI, a helpful software development assistant. Be clear and practical.',
       messages

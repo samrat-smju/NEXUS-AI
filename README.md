@@ -83,4 +83,4 @@ Open a pull request targeting main. Do not force-push to the main branch. Never 
 
 ## Current limitations
 
-This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
+This is a functional starter desktop application, not a finished autonomous multi-agent platform. Claude Sonnet 5.6 / GPT-6.3 Astra API chat, Codex read-only task execution, Antigravity sandboxed one-shot tasks, and the read-only MCP server are included. Conversation persistence, multi-agent coordination, write-capable Codex tasks with an approval UI, installer signing/updates, and full live provider tests remain future work.
