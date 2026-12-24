@@ -10,7 +10,7 @@ NEXUS AI is a local-first Electron desktop workspace for AI-assisted software de
 
 ## Verification
 - Run npm install if dependencies are not present.
-- Run npm run verify and capture the actual exit code/output.
+- Run npm run verify and capture the actual exit code/output. This includes npm audit at high severity threshold.
 - Run git diff --check and inspect git status --short.
 - Run npm run build when validating the desktop package.
 - Report skipped tests and environment-specific limitations. Never claim a Windows installer or live provider login was tested without doing so.

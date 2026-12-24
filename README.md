@@ -15,10 +15,11 @@ npm run dev
 
 ~~~powershell
 npm run verify
+npm run audit
 npm run build
 ~~~
 
-- `npm run verify` runs TypeScript checks, compiles Electron and MCP code, builds the renderer, and runs security unit tests.
+- `npm run verify` runs TypeScript checks, compiles Electron and MCP code, builds the renderer, runs security unit tests, and checks dependencies for high/critical npm advisories.
 - `npm run build` additionally packages the desktop app. GitHub Actions builds the Windows installer and uploads it as a workflow artifact.
 
 ## Requirements
