@@ -360,6 +360,8 @@ app.whenReady().then(async () => {
     await shell.openExternal(rawUrl);
   });
 
+  registerIpcHandler('nexus:local-command', async (rawCommand) => handleLocalVoiceCommand(rawCommand));
+
   await createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) void createWindow(); });
 });
